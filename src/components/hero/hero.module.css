@@ -1,0 +1,201 @@
+@reference "#styles/tailwind.css";
+
+.hero {
+  /* Color de respaldo mientras carga la imagen. */
+  background-color: var(--color-background);
+  background-image: url("/bg-light.jpg");
+  background-size: cover;
+  /* Las montañas están abajo: que no se recorten al estrecharse. */
+  background-position: center bottom;
+  height: 100dvh;
+
+  /* Misma variante `dark:` que el resto: sistema o `data-theme`. */
+  @variant dark {
+    background-image: url("/bg-dark.png");
+  }
+}
+
+.content {
+  @apply flex h-full flex-1 flex-col items-center justify-center;
+}
+.content__title {
+  /* Tamaño del título: todo el hero (fotos, textos, flechas) se posiciona
+     en proporción a él con `var(--title)`, así escala como un bloque. */
+  --title: clamp(4rem, 15.5vw, 18rem);
+  @apply font-display leading-none font-bold;
+  font-size: var(--title);
+}
+
+.content__word {
+  @apply relative inline-block;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Hover del título. Posiciones medidas sobre el mockup y expresadas
+   en `--title` (tamaño del título): escalan con él. Cada elemento se
+   coloca respecto a su palabra.
+   ───────────────────────────────────────────────────────────────── */
+
+/* Solo en dispositivos con hover: en táctil no hay forma de verlo. */
+.reveal {
+  @apply pointer-events-none hidden;
+
+  @media (hover: hover) {
+    @apply contents;
+  }
+}
+
+.photo,
+.note {
+  @apply absolute;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 250ms ease,
+    translate 250ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Las notas llegan un poco después que la foto. */
+.note {
+  transition-delay: 120ms;
+}
+
+.content__word:hover :is(.photo, .note) {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.photo {
+  @apply z-10 overflow-hidden;
+  width: calc(var(--title) * 2.1);
+  height: calc(var(--title) * 1.715);
+
+  & img {
+    @apply object-cover;
+  }
+}
+
+/* Lo de «Cris» se ancla a su final (donde empieza «tina»): así no
+   depende del ancho de la palabra, que cambia con el peso de la fuente. */
+.photo--cris {
+  left: calc(100% - var(--title) * 2.361);
+  top: calc(var(--title) * -1.018);
+  @apply shadow-2xl;
+}
+
+.photo--tina {
+  left: calc(var(--title) * 0.282);
+  top: calc(var(--title) * 0.487);
+  @apply shadow-2xl;
+}
+
+.note {
+  @apply z-20 font-normal text-foreground;
+  font-size: calc(var(--title) * 0.09);
+  line-height: 1.4;
+}
+
+.note--profession {
+  /* En español el texto es más largo y partía «front-end» por el
+     guion; equilibrar las líneas lo evita. En inglés, corte del diseño. */
+  &:lang(es) {
+    @apply text-balance;
+  }
+  left: calc(100% - var(--title) * 1.617);
+  top: calc(var(--title) * 1.144);
+  width: calc(var(--title) * 1.36);
+}
+
+.note--greeting {
+  @apply whitespace-nowrap;
+  left: calc(var(--title) * 0.751);
+  top: calc(var(--title) * -0.206);
+}
+
+/* Alineada por la derecha: el texto cambia de largo con el idioma y el
+   tema, y debe acabar siempre donde empieza su flecha. */
+.note--place {
+  @apply whitespace-nowrap;
+  left: calc(var(--title) * 2.336);
+  top: calc(var(--title) * -0.935);
+  transform: translateX(-100%);
+}
+
+/* Las flechas se dibujan: el trazo (`pathLength="1"`) avanza de la nota
+   a la punta tras aparecer la foto. Al salir se recogen rápido y solo
+   entonces se ocultan, para no dejar el punto del extremo redondeado. */
+.arrow {
+  @apply absolute z-20 text-foreground;
+  opacity: 0;
+  transition: opacity 0s linear 150ms;
+
+  /* Hueco mayor que el trazo y desplazamiento algo mayor que 1: oculto,
+     el trazo cae dentro del hueco y no en su borde, donde los extremos
+     redondeados pintarían un punto suelto. */
+  & path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.01;
+    transition: stroke-dashoffset 150ms ease-in;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    & path {
+      transition: none;
+    }
+  }
+}
+
+.content__word:hover .arrow {
+  --draw-delay: 250ms;
+  opacity: 1;
+  transition-delay: var(--draw-delay);
+
+  /* Primero el cuerpo, y al acabar este, la punta. */
+  & path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 600ms cubic-bezier(0.65, 0, 0.35, 1)
+      var(--draw-delay);
+  }
+
+  & path + path {
+    transition: stroke-dashoffset 200ms ease-out calc(var(--draw-delay) + 550ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-delay: 0s;
+
+    & path,
+    & path + path {
+      transition: none;
+    }
+  }
+}
+
+/* La segunda flecha de «tina» se dibuja después de la primera. */
+.content__word:hover .arrow--place {
+  --draw-delay: 650ms;
+}
+
+.arrow--profession {
+  left: calc(100% - var(--title) * 2.047);
+  top: calc(var(--title) * 0.733);
+  width: calc(var(--title) * 0.538);
+}
+
+.arrow--greeting {
+  left: calc(var(--title) * 0.632);
+  top: calc(var(--title) * -0.09);
+  width: calc(var(--title) * 0.523);
+}
+
+.arrow--place {
+  left: calc(var(--title) * 2.365);
+  top: calc(var(--title) * -0.884);
+  width: calc(var(--title) * 0.397);
+}

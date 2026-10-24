@@ -8,6 +8,21 @@
     "description": "Estamos haciendo mejoras. Vuelve en un rato."
   },
   "LanguageSwitcher": {
-    "label": "Cambiar idioma"
+    "label": "Cambiar idioma",
+    "en": "Inglés",
+    "es": "Español"
+  },
+  "ThemeToggle": {
+    "toDark": "Activar modo oscuro",
+    "toLight": "Activar modo claro"
+  },
+  "Hero": {
+    "cris": "Cris",
+    "tina": "tina",
+    "bg-white": "Esta foto fue sacada en Stegastein, Noruega",
+    "bg-dark": "Esta foto fue sacada en Odda, Noruega",
+    "bg-ice": "Foto 3",
+    "greeting": "¡Esa soy yo, hola!",
+    "profession": "+8 años como desarrolladora front-end y diseño UX/UI"
   }
 }

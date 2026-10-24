@@ -8,6 +8,21 @@
     "description": "We're making some improvements. Please check back soon."
   },
   "LanguageSwitcher": {
-    "label": "Change language"
+    "label": "Change language",
+    "en": "English",
+    "es": "Spanish"
+  },
+  "ThemeToggle": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "Hero": {
+    "cris": "Cris",
+    "tina": "tina",
+    "bg-white": "This photo was taken in Stegastein, Norway",
+    "bg-dark": "This photo was taken in Odda, Norway",
+    "bg-ice": "Photo 3",
+    "greeting": "That’s me, hello there!",
+    "profession": "+8 years front-end developer & UX/UI design"
   }
 }

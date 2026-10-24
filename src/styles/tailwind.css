@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* `public/` solo tiene archivos estáticos: que Tailwind no lo escanee en
+   busca de clases. Leía las fotos `.JPG` como texto y generaba clases
+   basura que rompían el CSS. */
+@source not "../../public";
+
+/* `dark:` coherente con los tres estados: sistema, claro forzado y oscuro
+   forzado (`data-theme` en <html>, ver `src/lib/theme.ts`). Sin esto,
+   `dark:` solo miraría al sistema y se desincronizaría del botón. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(html:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where(html[data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Paleta: solo dos colores. Generan `bg-ice`, `text-night`…
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ice: #a7d4eb;
+  --color-night: #000105;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Tokens semánticos: lo único que cambia entre modos.
+
+   `light-dark()` elige según `color-scheme`: sin elección manual
+   sigue al sistema (`light dark`); `data-theme` lo fuerza. Los
+   intermedios se mezclan con `color-mix()` a partir de los dos
+   colores, así que no aparece ninguno nuevo.
+   Contraste (WCAG): foreground 13,2:1 · muted ≥6,5:1 (AA).
+   ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(var(--color-ice), var(--color-night));
+  --foreground: light-dark(var(--color-night), var(--color-ice));
+  /* Texto secundario. */
+  --muted: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  /* Bordes y separadores decorativos (no transmiten información). */
+  --border: color-mix(in srgb, var(--foreground) 25%, var(--background));
+  /* Fondos de tarjetas, hover… */
+  --surface: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  /* Anillo de foco: contraste completo, ≥3:1 exigido. */
+  --ring: var(--foreground);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-funnel-sans);
+  --font-display: var(--font-funnel-display);
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

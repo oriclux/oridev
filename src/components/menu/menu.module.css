@@ -1,0 +1,10 @@
+@reference "#styles/tailwind.css";
+
+.menu {
+  @apply absolute top-0 flex w-full flex-row items-center justify-between;
+  @apply p-4;
+}
+
+.actions {
+  @apply flex flex-row items-center gap-2;
+}

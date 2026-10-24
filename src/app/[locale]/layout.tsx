@@ -5,7 +5,8 @@ import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { routing } from "@/i18n/routing"
-import "@/styles/globals.css"
+import { themeScript } from "@/lib/theme"
+import "@/styles/tailwind.css"
 
 const funnelDisplay = localFont({
   src: "./fonts/FunnelDisplay.woff",
@@ -64,10 +65,16 @@ export default async function RootLayout({
   setRequestLocale(locale)
 
   return (
+    // `suppressHydrationWarning`: el script de tema cambia `data-theme`
+    // antes de hidratar y React no debe tratarlo como un error.
     <html
       lang={locale}
       className={`${funnelDisplay.variable} ${funnelSans.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

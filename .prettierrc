@@ -2,6 +2,6 @@
   "semi": false,
   "printWidth": 80,
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/styles/globals.css",
+  "tailwindStylesheet": "./src/styles/tailwind.css",
   "tailwindFunctions": ["clsx", "cn"]
 }
