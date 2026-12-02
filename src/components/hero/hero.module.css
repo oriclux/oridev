@@ -1,59 +1,7 @@
 @reference "#styles/tailwind.css";
 
-.hero {
-  /* Color de respaldo mientras carga la imagen. */
-  background-color: var(--color-background);
-  background-image: url("/bg-light.jpg");
-  background-size: cover;
-  /* Las montañas están abajo: que no se recorten al estrecharse. */
-  background-position: center bottom;
-  height: 100dvh;
-
-  /* Misma variante `dark:` que el resto: sistema o `data-theme`. */
-  @variant dark {
-    background-image: url("/bg-dark.png");
-  }
-}
-
-.content {
-  @apply flex h-full flex-1 flex-col items-center justify-center gap-8;
-  @apply px-4;
-}
-/* Grosor del título como propiedad registrada: así se puede animar con el
-   scroll y «tina» (`VariableProximity`) puede calcular el suyo a partir de
-   él. */
-@property --wght {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 800;
-}
-
-.content__title {
-  /* El alcance de `VariableProximity` se mide sobre este tamaño. */
-  @apply font-display text-display;
-  font-weight: var(--wght);
-}
-
-/* Al bajar, el título se afina (800 → 300), se encoge un poco y se
-   desvanece mientras sale el hero. Animación ligada al scroll: sin JS, y
-   donde no exista (Firefox) el título queda fijo en 800. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .content__title {
-      animation: title-scroll linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-  }
-}
-
-@keyframes title-scroll {
-  to {
-    --wght: 300;
-    scale: 0.92;
-    opacity: 0.2;
-  }
-}
+/* El fondo, el nombre y la expansión con el scroll están en
+   `scroll-expand.module.css`. Aquí, la presentación bajo el nombre. */
 
 /* ─────────────────────────────────────────────────────────────
    Presentación bajo el título: rol, datos y llamadas a la acción.

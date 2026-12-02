@@ -12,9 +12,8 @@ type VariableProximityProps = {
 }
 
 /** Cada letra engorda según lo cerca que pase el cursor (idea de
-    «Variable Proximity» de React Bits). Escribe `--p` (0–1) en cada letra;
-    el grosor lo calcula el CSS a partir del grosor del título, así sigue
-    también su animación de scroll. */
+    «Variable Proximity» de React Bits). Escribe `--prox` (0–1) en cada
+    letra y el CSS lo convierte en grosor. */
 export function VariableProximity({
   text,
   radius = 1.2,
@@ -45,7 +44,7 @@ export function VariableProximity({
           // Suavizado cuadrático: crece despacio de lejos y rápido al final.
           p = Math.max(0, 1 - Math.hypot(dx, dy) / reach) ** 2
         }
-        letter.style.setProperty("--p", p.toFixed(3))
+        letter.style.setProperty("--prox", p.toFixed(3))
       }
     }
 

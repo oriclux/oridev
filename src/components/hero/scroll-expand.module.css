@@ -1,0 +1,50 @@
+@reference "#styles/tailwind.css";
+
+/* `--p` (0–1) lo escribe el componente según el scroll. */
+.scroll-expand {
+  --p: 0;
+  /* Tamaño de la foto en reposo: una tarjeta vertical en el centro. */
+  --card-w: min(22rem, 72vw);
+  --card-h: min(28rem, 56dvh);
+
+  /* Recorrido de scroll de la expansión: 1,5 pantallas más que el hero. */
+  height: 250dvh;
+  @apply relative bg-background;
+
+  @media (prefers-reduced-motion: reduce) {
+    height: 100dvh;
+  }
+}
+
+.scroll-expand__stage {
+  @apply sticky top-0 h-dvh overflow-hidden;
+}
+
+/* La foto: crece de la tarjeta a la pantalla entera y pierde el redondeo. */
+.scroll-expand__media {
+  @apply absolute top-1/2 left-1/2 -translate-1/2;
+  width: calc(var(--card-w) + (100vw - var(--card-w)) * var(--p));
+  height: calc(var(--card-h) + (100dvh - var(--card-h)) * var(--p));
+  border-radius: calc(1.5rem * (1 - var(--p)));
+  @apply shadow-2xl;
+
+  background-image: url("/bg-light.jpg");
+  background-size: cover;
+  /* Las montañas están abajo: que no se recorten al estrecharse. */
+  background-position: center bottom;
+
+  /* Misma variante `dark:` que el resto: sistema o `data-theme`. */
+  @variant dark {
+    background-image: url("/bg-dark.png");
+  }
+}
+
+.scroll-expand__content {
+  @apply relative flex h-full flex-col items-center justify-center gap-8;
+  @apply px-4;
+}
+
+.scroll-expand__title {
+  /* El alcance de `VariableProximity` se mide sobre este tamaño. */
+  @apply font-display text-display whitespace-nowrap;
+}

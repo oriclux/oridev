@@ -60,12 +60,19 @@ export function Menu() {
   )
 }
 
-/** `true` cuando se ha bajado casi un pantallazo (el alto del hero). */
+/** `true` cuando el hero está a punto de terminar (lo marca `data-hero`;
+    su alto incluye el recorrido de la expansión). */
 function useScrolledPastHero() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > window.innerHeight * 0.8)
+    const update = () => {
+      const hero = document.querySelector<HTMLElement>("[data-hero]")
+      const end = hero
+        ? hero.offsetHeight - window.innerHeight * 0.2
+        : window.innerHeight * 0.8
+      setScrolled(window.scrollY > end)
+    }
 
     update()
     window.addEventListener("scroll", update, { passive: true })
