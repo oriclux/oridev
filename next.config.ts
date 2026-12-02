@@ -13,6 +13,9 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // `/es/...` no es una URL pública: se redirige a la versión sin prefijo.
   async redirects() {
     return [
