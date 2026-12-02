@@ -1,0 +1,52 @@
+@reference "#styles/tailwind.css";
+
+/* Fijo arriba. Sobre el hero, transparente; al bajar, fondo translúcido
+   con desenfoque, como las etiquetas del hero. En móvil las secciones
+   bajan a una segunda fila con scroll horizontal. */
+.menu {
+  @apply fixed inset-x-0 top-0 z-40;
+  @apply grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 p-4;
+  @apply md:grid-cols-[1fr_auto_1fr];
+  @apply border-b border-transparent;
+  @apply transition-[background-color,border-color] duration-300 motion-reduce:transition-none;
+}
+.menu[data-scrolled="true"] {
+  @apply border-border bg-background/70 backdrop-blur-md;
+}
+
+.menu__brand {
+  @apply col-start-1 row-start-1 justify-self-start;
+  @apply font-display font-bold;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+
+.menu__sections {
+  /* Columnas explícitas: con fila fija y columna automática, la rejilla
+     colocaría esto primero y desplazaría la marca al centro. */
+  @apply col-span-2 col-start-1 row-start-2 -mx-4 overflow-x-auto px-4;
+  @apply md:col-span-1 md:col-start-2 md:row-start-1 md:mx-0 md:px-0;
+  @apply transition-[opacity,translate] duration-300 motion-reduce:transition-none;
+}
+/* Sobre el hero no ocupan sitio en móvil (la segunda fila desaparece) y
+   en escritorio se ocultan sin mover el resto. */
+.menu[data-scrolled="false"] .menu__sections {
+  @apply hidden -translate-y-2 opacity-0 md:invisible md:block;
+}
+
+.menu__list {
+  @apply flex gap-1 whitespace-nowrap;
+}
+.menu__link {
+  @apply block rounded-full px-3 py-1 text-caption;
+  @apply transition-colors duration-200 motion-reduce:transition-none;
+  @apply hover:bg-surface;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+}
+.menu__link[aria-current="location"] {
+  @apply bg-foreground text-background;
+}
+
+.menu__actions {
+  @apply col-start-2 row-start-1 md:col-start-3;
+  @apply flex flex-row items-center justify-end gap-2;
+}

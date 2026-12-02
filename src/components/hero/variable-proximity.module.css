@@ -1,0 +1,14 @@
+@reference "#styles/tailwind.css";
+
+/* Grosor de cada letra: de 400 a 800 según `--prox` (0 lejos, 1 encima).
+   Sin JS o sin ratón vale 0 y el nombre se queda en 400. (No `--p`: ese
+   nombre lo usa el hero para el avance del scroll y se heredaría.) */
+.variable-proximity__letter {
+  --prox: 0;
+  font-weight: calc(400 + 400 * var(--prox));
+  transition: font-weight 120ms linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

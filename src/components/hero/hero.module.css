@@ -1,0 +1,102 @@
+@reference "#styles/tailwind.css";
+
+/* El fondo, el nombre y la expansión con el scroll están en
+   `scroll-expand.module.css`. Aquí, la presentación bajo el nombre. */
+
+/* ─────────────────────────────────────────────────────────────
+   Presentación bajo el título: rol, datos y llamadas a la acción.
+   Fondos translúcidos para que se lea sobre la foto.
+   ───────────────────────────────────────────────────────────── */
+.intro {
+  @apply flex flex-col items-center gap-5 text-center;
+}
+.intro__role {
+  @apply font-display text-subtitle text-balance;
+  /* Mismo fondo translúcido que las etiquetas: se lee sobre la foto. */
+  @apply rounded-2xl px-5 py-1.5 sm:rounded-full;
+  @apply bg-background/60 backdrop-blur-sm;
+}
+.intro__facts {
+  @apply flex flex-wrap justify-center gap-2;
+}
+.intro__fact {
+  @apply inline-flex items-center gap-2;
+  @apply rounded-full px-4 py-1.5;
+  @apply bg-background/60 text-caption backdrop-blur-sm;
+}
+.intro__icon {
+  @apply size-4 stroke-[1.5];
+}
+.intro__dot {
+  @apply relative size-2 rounded-full bg-foreground;
+}
+/* Pulso constante del punto de «disponible»: un aura difuminada que crece
+   y mengua a su alrededor, y un halo que se expande y se desvanece. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__dot {
+    animation: aura 1.6s ease-in-out infinite alternate;
+  }
+  .intro__dot::after {
+    @apply absolute inset-0 rounded-full bg-foreground;
+    content: "";
+    animation: pulse 1.6s ease-out infinite;
+  }
+}
+@keyframes aura {
+  from {
+    box-shadow: 0 0 0.125rem 0.0625rem
+      color-mix(in srgb, var(--foreground) 40%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0.75rem 0.3rem
+      color-mix(in srgb, var(--foreground) 55%, transparent);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    scale: 3.5;
+  }
+}
+.intro__actions {
+  @apply flex flex-wrap justify-center gap-3;
+}
+.intro__action {
+  @apply rounded-full px-6 py-3;
+  @apply border-2 border-foreground bg-background/40 font-medium backdrop-blur-sm;
+  @apply transition-[background-color,color,translate] duration-200 motion-reduce:transition-none;
+  @apply hover:-translate-y-0.5 hover:bg-foreground hover:text-background;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+.intro__action--primary {
+  @apply bg-foreground text-background;
+  @apply hover:bg-transparent hover:text-foreground;
+}
+
+/* Entrada al cargar: rol, datos y botones aparecen escalonados. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__role,
+  .intro__facts,
+  .intro__actions {
+    animation: intro-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .intro__role {
+    animation-delay: 0.15s;
+  }
+  .intro__facts {
+    animation-delay: 0.3s;
+  }
+  .intro__actions {
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

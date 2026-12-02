@@ -1,0 +1,149 @@
+{
+  "Metadata": {
+    "title": "Cristina Bosa | Portfolio",
+    "description": "Portfolio de Cristina Bosa, tech lead de front-end y diseño en Las Palmas, Islas Canarias."
+  },
+  "Maintenance": {
+    "title": "Web en mantenimiento",
+    "description": "Estamos haciendo mejoras. Vuelve en un rato."
+  },
+  "LanguageSwitcher": {
+    "label": "Cambiar idioma",
+    "en": "Inglés",
+    "es": "Español"
+  },
+  "ThemeToggle": {
+    "toDark": "Activar modo oscuro",
+    "toLight": "Activar modo claro"
+  },
+  "Hero": {
+    "cris": "Cris",
+    "tina": "tina",
+    "role": "Tech lead de front-end y diseño · +8 años",
+    "location": "Las Palmas, Islas Canarias",
+    "available": "Disponible para nuevos proyectos",
+    "ctaProjects": "Ver proyectos",
+    "ctaContact": "Contacto"
+  },
+  "Projects": {
+    "title": "Proyectos",
+    "now": "Ahora",
+    "personal": "Personal",
+    "professional": "Profesional",
+    "newTab": "(se abre en una pestaña nueva)",
+    "items": {
+      "stoa-ui": {
+        "description": "Stoa es un conjunto de componentes de React pensado para ser la base de tus interfaces. Accesible por defecto, tipado por completo con TypeScript y personalizable con custom properties de CSS, para que se parezca a lo tuyo sin pelearte con los estilos."
+      },
+      "libri": {
+        "description": "En desarrollo."
+      },
+      "caes": {
+        "description": "Plataforma web que permite la gestión de solicitudes para beneficiarios como intermediarios de Certificados de Ahorro de Energía (CAES) proporcionado por el MITECO."
+      },
+      "nrg-consulting": {
+        "description": "NRG Consulting es una empresa de consultoría energética que ofrece soluciones innovadoras y sostenibles para optimizar el consumo de energía y reducir costos."
+      },
+      "seroil-gas-ahorro": {
+        "description": "Plataforma web que proporciona a los clientes la posibilidad de comparar sus facturas de gas con las ofertas disponibles de la distribuidora."
+      },
+      "triggers": {
+        "description": "Triggers es una aplicación multiplataforma que sirve para visualizar indicadores generados a partir de distintas commodities en tiempo real."
+      }
+    },
+    "docs": "Documentación"
+  },
+  "Experience": {
+    "title": "Experiencia",
+    "present": "Actualidad",
+    "roles": {
+      "front-end-tech-lead": "Tech lead front-end y diseñadora UX/UI",
+      "front-end-developer": "Desarrolladora front-end y diseñadora UX/UI",
+      "graphic-designer": "Diseñadora gráfica y diseñadora UX/UI",
+      "web-developer": "Desarrolladora web"
+    },
+    "items": {
+      "dltcode": {
+        "description": "Dirección técnica del equipo de front-end y diseño de la empresa, establecimiento buenas prácticas y estándares de desarrollo. Creación del sistema de diseño bajo la marca corporativa. Desarrollo de múltiples productos SaaS bajo tecnologías modernas como NextJS. Implementación y cumplimiento de estándares de accesibilidad WCAG 2.1 AA y optimización de rendimiento web."
+      },
+      "freelance": {
+        "description": "Diseño y desarrollo de productos web y móviles para clientes. Creación de sistemas de diseño, wireframe de baja y alta fidelidad, prototipado y diseño de interfaz de usuario."
+      },
+      "dr2u": {
+        "description": "Sistema de diseño bajo la marca corporativa existente. Realización de wireframe de baja y alta fidelidad, prototipado y diseño de interfaz de usuario. Desarrollo de la aplicación híbrida bajo Expo + React Native."
+      },
+      "asista": {
+        "description": "Desarrollo manual de marca, creación de aplicaciones offline y online, wireframe de baja y alta fidelidad, cartelería interna. Accesibilidad WCAG 2.1 AA, diseño de interfaz de usuario y experiencia de usuario."
+      },
+      "digital-art-designers": {
+        "description": "Configurar y gestionar el CMS WordPress bajo los requerimientos de proyecto y cliente. Creación de temas y plugins personalizados, optimización de rendimiento y seguridad. Desarrollo de sitios web responsivos y accesibles."
+      }
+    }
+  },
+  "Skills": {
+    "title": "Habilidades",
+    "groups": {
+      "frontend": {
+        "title": "Front-end",
+        "items": [
+          "React",
+          "Next.js",
+          "Astro",
+          "TailwindCSS",
+          "TypeScript",
+          "Motion",
+          "HTML y CSS",
+          "Arquitectura: Atomic Design, Component Driven Development"
+        ]
+      },
+      "design": {
+        "title": "Diseño y UX/UI",
+        "items": [
+          "Figma",
+          "Design tokens",
+          "Prototipado",
+          "WCAG / Accesibilidad (a11y)",
+          "Tipografía",
+          "Affinity"
+        ]
+      },
+      "tooling": {
+        "title": "Herramientas",
+        "items": [
+          "Git y GitHub",
+          "Storybook",
+          "CI/CD",
+          "Vercel",
+          "Docker",
+          "Claude Code"
+        ]
+      }
+    }
+  },
+  "Education": {
+    "title": "Educación",
+    "description": "A lo largo de mi formación académica he adquirido conocimientos y habilidades en diversas áreas del diseño y desarrollo web.",
+    "degrees": {
+      "master-web": "Máster de Desarrollo Web y Aplicaciones",
+      "grado-diseno": "Grado de Diseño y Creación Digital",
+      "ciclo-superior-daw": "Ciclo Superior Desarrollo Aplicaciones Web"
+    }
+  },
+  "Contact": {
+    "title": "Contacto",
+    "description": "La forma más rápida de contactarme es por correo electrónico, y mi CV completo está disponible en LinkedIn.",
+    "newTab": "(se abre en una pestaña nueva)"
+  },
+  "Menu": {
+    "label": "Secciones",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "education": "Educación",
+    "contact": "Contacto"
+  },
+  "AboutMe": {
+    "label": "Sobre mí",
+    "text": "<strong>Hago que diseño y desarrollo hablen el mismo idioma.</strong> En DLTCode organizo a las personas y los proyectos de ambos equipos, participo en las decisiones de producto, diseño en Figma y programo con Next.js, React y TypeScript."
+  }
+}

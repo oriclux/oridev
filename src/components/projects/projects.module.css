@@ -1,0 +1,18 @@
+@reference "#styles/tailwind.css";
+
+/* La fila, el desplegable y sus animaciones están en `TimelineItem`. */
+
+.projects__description {
+  @apply max-w-prose text-body-lg;
+}
+.projects__image {
+  @apply aspect-4/1 w-full object-cover;
+}
+.projects__link {
+  @apply inline-flex items-center gap-1.5;
+  @apply underline-offset-4 hover:underline;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+.projects__icon {
+  @apply size-4 stroke-[1.5];
+}

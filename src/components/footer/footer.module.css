@@ -1,0 +1,31 @@
+@reference "#styles/tailwind.css";
+
+.footer {
+  @apply mt-16 border-t border-border;
+}
+.footer__content {
+  @apply container mx-auto;
+  @apply flex h-16 items-center justify-between px-4;
+}
+.footer__brand {
+  @apply font-display font-bold;
+  @apply underline-offset-4 hover:underline;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer__content {
+      animation: footer-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes footer-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

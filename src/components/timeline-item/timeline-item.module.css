@@ -1,0 +1,129 @@
+@reference "#styles/tailwind.css";
+
+/* Columna de la etiqueta a la izquierda y contenido a la derecha; en móvil
+   la etiqueta va encima. */
+.timeline-item {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-[14rem_1fr] md:items-baseline;
+  @apply px-4 py-8;
+  @apply border-b border-border last:border-b-0;
+  @apply transition-colors duration-300 motion-reduce:transition-none;
+}
+.timeline-item__label {
+  @apply text-label uppercase;
+  @apply transition-transform duration-300 ease-out motion-reduce:transition-none;
+}
+.timeline-item__body {
+  @apply flex flex-col gap-4;
+}
+.timeline-item__summary {
+  @apply flex cursor-pointer list-none items-center justify-between gap-4;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+.timeline-item__summary::-webkit-details-marker {
+  display: none;
+}
+.timeline-item__heading {
+  @apply flex flex-col gap-2;
+  @apply transition-transform duration-300 ease-out motion-reduce:transition-none;
+}
+.timeline-item__title {
+  @apply font-display text-heading font-bold;
+}
+.timeline-item__meta {
+  @apply block text-body-lg text-muted;
+}
+.timeline-item__chevron {
+  @apply size-7 shrink-0 stroke-[1.5];
+  @apply transition-transform duration-300 motion-reduce:transition-none;
+}
+.timeline-item__content {
+  @apply flex flex-col gap-4 pt-4;
+}
+.timeline-item__footer {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2;
+  @apply text-caption uppercase;
+}
+
+.timeline-item__details[open] .timeline-item__chevron {
+  @apply rotate-180;
+}
+
+/* Hover (solo filas desplegables): fondo suave en toda la fila, la
+   etiqueta y el título se desplazan a la derecha y la flecha baja, como
+   invitando a abrir. */
+.timeline-item:has(.timeline-item__summary:hover) {
+  @apply bg-surface;
+}
+.timeline-item:has(.timeline-item__summary:hover) .timeline-item__label,
+.timeline-item__summary:hover .timeline-item__heading {
+  @apply translate-x-3;
+}
+.timeline-item__summary:hover .timeline-item__chevron {
+  @apply translate-y-1;
+}
+
+/* Al abrir: cada hijo del contenido sube y aparece, escalonado; los que
+   llevan `data-reveal` se descubren además de arriba abajo. Al cerrar se
+   desvanecen con una transición mientras se contrae la altura (al abrir
+   manda la animación, que tiene prioridad sobre la transición). */
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-item__content > * {
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity 0.35s ease-in,
+      translate 0.35s ease-in;
+  }
+  .timeline-item__details[open] .timeline-item__content > * {
+    opacity: 1;
+    translate: 0;
+    animation: rise 0.4s ease-out both;
+  }
+  .timeline-item__details[open] .timeline-item__content > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .timeline-item__details[open] .timeline-item__content > [data-reveal] {
+    animation: reveal 0.6s 0.1s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    scale: 1.05;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Apertura suave. `::details-content` es reciente: donde no exista, abre de
+   golpe. `allow-discrete` deja animar también el cierre. */
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Sin `interpolate-size` el navegador no anima entre `0` y `auto`, y
+       la altura salta de golpe (se notaba sobre todo al cerrar). */
+    .timeline-item__details {
+      interpolate-size: allow-keywords;
+    }
+    .timeline-item__details::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.5s ease-in-out,
+        content-visibility 0.5s;
+      transition-behavior: allow-discrete;
+    }
+    .timeline-item__details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

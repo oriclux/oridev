@@ -1,0 +1,5 @@
+@reference "#styles/tailwind.css";
+
+.experience__description {
+  @apply max-w-prose text-body-lg;
+}

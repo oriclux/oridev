@@ -1,0 +1,27 @@
+@reference "#styles/tailwind.css";
+
+.contact__link {
+  @apply inline-flex items-center gap-3;
+  /* El email es largo: que parta en móvil en vez de desbordar. */
+  overflow-wrap: anywhere;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+.contact__icon {
+  @apply size-8 shrink-0 stroke-[1.5];
+  @apply transition-transform duration-300 motion-reduce:transition-none;
+}
+.contact__link:hover .contact__icon {
+  @apply translate-x-1 -translate-y-1;
+}
+
+/* Subrayado que se dibuja de izquierda a derecha al pasar el ratón. */
+.contact__value {
+  background: linear-gradient(currentColor, currentColor) no-repeat left
+    bottom / 0 2px;
+  @apply pb-1;
+  @apply transition-[background-size] duration-300 ease-out motion-reduce:transition-none;
+}
+.contact__link:hover .contact__value,
+.contact__link:focus-visible .contact__value {
+  background-size: 100% 2px;
+}
