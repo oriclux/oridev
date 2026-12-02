@@ -20,7 +20,7 @@ export function LanguageSwitcher() {
             href={getPathname({ locale, href: pathname })}
             hrefLang={locale}
             aria-current={locale === current ? "true" : undefined}
-            className="rounded-full px-2.5 py-1 text-sm aria-[current=true]:font-bold"
+            className="rounded-full px-2.5 py-1 text-caption aria-[current=true]:font-bold"
           >
             {t(locale)}
           </a>

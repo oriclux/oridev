@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Cristina Bosa | Portfolio",
-    "description": "Portfolio of Cristina Bosa, front-end developer and UX/UI designer based in Las Palmas, Canary Islands."
+    "description": "Portfolio of Cristina Bosa, front-end and design tech lead based in Las Palmas, Canary Islands."
   },
   "Maintenance": {
     "title": "Site under maintenance",
@@ -19,10 +19,131 @@
   "Hero": {
     "cris": "Cris",
     "tina": "tina",
-    "bg-white": "This photo was taken in Stegastein, Norway",
-    "bg-dark": "This photo was taken in Odda, Norway",
-    "bg-ice": "Photo 3",
-    "greeting": "That’s me, hello there!",
-    "profession": "+8 years front-end developer & UX/UI design"
+    "role": "Front-end & design tech lead · 8+ years",
+    "location": "Las Palmas, Canary Islands",
+    "available": "Available for new projects",
+    "ctaProjects": "See projects",
+    "ctaContact": "Contact"
+  },
+  "Projects": {
+    "title": "Projects",
+    "now": "Now",
+    "personal": "Personal",
+    "professional": "Professional",
+    "newTab": "(opens in a new tab)",
+    "items": {
+      "stoa-ui": {
+        "description": "Stoa is a set of React components designed to be the foundation of your interfaces. Accessible by default, fully typed with TypeScript, and themeable through CSS custom properties, so you can make it look like yours without fighting the styles."
+      },
+      "libri": {
+        "description": "In development."
+      },
+      "caes": {
+        "description": "Web platform for managing applications for beneficiaries acting as intermediaries for the Energy Saving Certificates (CAES) scheme provided by MITECO."
+      },
+      "nrg-consulting": {
+        "description": "NRG Consulting is an energy consulting company that offers innovative and sustainable solutions to optimise energy consumption and reduce costs."
+      },
+      "seroil-gas-ahorro": {
+        "description": "Web platform that lets customers compare their gas bills with the offers available from the distributor."
+      },
+      "triggers": {
+        "description": "Triggers is a cross-platform app for viewing real-time indicators generated from different commodities."
+      }
+    },
+    "docs": "Docs"
+  },
+  "Experience": {
+    "title": "Experience",
+    "present": "Present",
+    "roles": {
+      "front-end-tech-lead": "Front-end tech lead & UX/UI designer",
+      "front-end-developer": "Front-end developer & UX/UI designer",
+      "graphic-designer": "Graphic designer & UX/UI designer",
+      "web-developer": "Web developer"
+    },
+    "items": {
+      "dltcode": {
+        "description": "Technical leadership of the company's front-end and design team, setting best practices and development standards. Creation of the design system based on the corporate brand. Development of multiple SaaS products with modern technologies such as NextJS. Implementation of and compliance with WCAG 2.1 AA accessibility standards, plus web performance optimisation."
+      },
+      "freelance": {
+        "description": "Design and development of web and mobile products for clients. Creation of design systems, low- and high-fidelity wireframes, prototyping and user interface design."
+      },
+      "dr2u": {
+        "description": "Design system built on the existing corporate brand. Low- and high-fidelity wireframes, prototyping and user interface design. Development of the hybrid app with Expo + React Native."
+      },
+      "asista": {
+        "description": "Hands-on brand development, creation of offline and online applications, low- and high-fidelity wireframes and internal signage. WCAG 2.1 AA accessibility, user interface and user experience design."
+      },
+      "digital-art-designers": {
+        "description": "Setting up and managing the WordPress CMS according to project and client requirements. Creation of custom themes and plugins, performance and security optimisation. Development of responsive, accessible websites."
+      }
+    }
+  },
+  "Skills": {
+    "title": "Skills",
+    "groups": {
+      "frontend": {
+        "title": "Front-end",
+        "items": [
+          "React",
+          "Next.js",
+          "Astro",
+          "TailwindCSS",
+          "TypeScript",
+          "Motion",
+          "HTML & CSS",
+          "Architecture: Atomic Design, Component Driven Development"
+        ]
+      },
+      "design": {
+        "title": "Design & UX/UI",
+        "items": [
+          "Figma",
+          "Design tokens",
+          "Prototyping",
+          "WCAG / Accessibility (a11y)",
+          "Typography",
+          "Affinity"
+        ]
+      },
+      "tooling": {
+        "title": "Tooling",
+        "items": [
+          "Git & GitHub",
+          "Storybook",
+          "CI/CD",
+          "Vercel",
+          "Docker",
+          "Claude Code"
+        ]
+      }
+    }
+  },
+  "Education": {
+    "title": "Education",
+    "description": "Throughout my academic training I have gained knowledge and skills across various areas of web design and development.",
+    "degrees": {
+      "master-web": "Master's Degree in Web and Application Development",
+      "grado-diseno": "Bachelor's Degree in Design and Digital Creation",
+      "ciclo-superior-daw": "Higher Vocational Diploma in Web Application Development"
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "The quickest way to reach me is by email, and my full CV is available on LinkedIn.",
+    "newTab": "(opens in a new tab)"
+  },
+  "Menu": {
+    "label": "Sections",
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "AboutMe": {
+    "label": "About me",
+    "text": "<strong>I make design and development speak the same language.</strong> At DLTCode I organise the people and projects across both teams, take part in product decisions, design in Figma and code with Next.js, React and TypeScript."
   }
 }

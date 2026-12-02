@@ -1,87 +1,52 @@
-import Image from "next/image"
-import { Gochi_Hand } from "next/font/google"
 import { useTranslations } from "next-intl"
+import { MapPin } from "lucide-react"
 
-import { ArrowCurve, ArrowDown, ArrowUp } from "./arrows"
+import { VariableProximity } from "./variable-proximity"
 import styles from "./hero.module.css"
-
-// Letra manuscrita de las notas que aparecen al hacer hover.
-const hand = Gochi_Hand({ weight: "400", subsets: ["latin"] })
 
 const cx = (...classes: (string | false | undefined)[]) =>
   classes.filter(Boolean).join(" ")
 
-// Todo lo que aparece al hacer hover es decorativo (`aria-hidden`, fotos
-// con `alt=""`): el título se sigue leyendo como «Cristina».
 export function Hero() {
   const t = useTranslations("Hero")
 
   return (
     <section className={styles.hero}>
       <div className={styles.content}>
+        {/* Cada letra engorda al acercar el cursor (`VariableProximity`). */}
         <h1 className={styles.content__title}>
-          <span className={styles.content__word}>
-            {t("cris")}
-            <span aria-hidden="true" className={styles.reveal}>
-              <Photo src="/bg-dark.png" className={styles["photo--cris"]} />
-              <span
-                className={cx(
-                  hand.className,
-                  styles.note,
-                  styles["note--profession"],
-                )}
-              >
-                {t("profession")}
-              </span>
-              <ArrowUp
-                className={cx(styles.arrow, styles["arrow--profession"])}
-              />
-            </span>
-          </span>
-          <span className={styles.content__word}>
-            {t("tina")}
-            <span aria-hidden="true" className={styles.reveal}>
-              <Photo src="/me.jpg" className={styles["photo--tina"]} />
-              <span
-                className={cx(
-                  hand.className,
-                  styles.note,
-                  styles["note--greeting"],
-                )}
-              >
-                {t("greeting")}
-              </span>
-              <ArrowDown
-                className={cx(styles.arrow, styles["arrow--greeting"])}
-              />
-              {/* Describe la foto de fondo, que cambia con el tema. */}
-              <span
-                className={cx(
-                  hand.className,
-                  styles.note,
-                  styles["note--place"],
-                )}
-              >
-                <span className="dark:hidden">{t("bg-white")}</span>
-                <span className="hidden dark:inline">{t("bg-dark")}</span>
-              </span>
-              <ArrowCurve
-                className={cx(styles.arrow, styles["arrow--place"])}
-              />
-            </span>
-          </span>
+          <VariableProximity text={`${t("cris")}${t("tina")}`} />
         </h1>
+
+        {/* Rol, datos y llamadas a la acción, bajo el nombre. */}
+        <div className={styles.intro}>
+          <p className={styles.intro__role}>{t("role")}</p>
+          <ul className={styles.intro__facts}>
+            <li className={styles.intro__fact}>
+              <MapPin className={styles.intro__icon} aria-hidden="true" />
+              {t("location")}
+            </li>
+            <li className={cx(styles.intro__fact, styles.intro__status)}>
+              <span className={styles.intro__dot} aria-hidden="true" />
+              {t("available")}
+            </li>
+          </ul>
+          <div className={styles.intro__actions}>
+            <a
+              className={cx(
+                styles.intro__action,
+                styles["intro__action--primary"],
+              )}
+              href="#projects"
+            >
+              {t("ctaProjects")}
+            </a>
+            <a className={styles.intro__action} href="#contact">
+              {t("ctaContact")}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
-  )
-}
-
-function Photo({ src, className }: { src: string; className?: string }) {
-  return (
-    <span className={cx(styles.photo, className)}>
-      {/* `unoptimized`: el optimizador de Next necesita el binding de
-          imágenes de Cloudflare, que no está configurado. */}
-      <Image src={src} alt="" fill sizes="36rem" unoptimized />
-    </span>
   )
 }

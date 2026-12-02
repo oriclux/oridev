@@ -1,17 +1,18 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import localFont from "next/font/local"
+import { Funnel_Display } from "next/font/google"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import { Cursor } from "@/components/cursor/cursor"
 import { routing } from "@/i18n/routing"
 import { themeScript } from "@/lib/theme"
 import "@/styles/tailwind.css"
 
-const funnelDisplay = localFont({
-  src: "./fonts/FunnelDisplay.woff",
-  weight: "500",
-  style: "normal",
+// Variable (300–800): el título del hero anima el grosor con el scroll.
+const funnelDisplay = Funnel_Display({
+  subsets: ["latin", "latin-ext"],
   variable: "--font-funnel-display",
 })
 
@@ -77,6 +78,7 @@ export default async function RootLayout({
       </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <Cursor />
       </body>
     </html>
   )

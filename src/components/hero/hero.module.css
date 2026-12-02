@@ -16,186 +16,139 @@
 }
 
 .content {
-  @apply flex h-full flex-1 flex-col items-center justify-center;
+  @apply flex h-full flex-1 flex-col items-center justify-center gap-8;
+  @apply px-4;
 }
-.content__title {
-  /* Tamaño del título: todo el hero (fotos, textos, flechas) se posiciona
-     en proporción a él con `var(--title)`, así escala como un bloque. */
-  --title: clamp(4rem, 15.5vw, 18rem);
-  @apply font-display leading-none font-bold;
-  font-size: var(--title);
+/* Grosor del título como propiedad registrada: así se puede animar con el
+   scroll y «tina» (`VariableProximity`) puede calcular el suyo a partir de
+   él. */
+@property --wght {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 800;
 }
 
-.content__word {
-  @apply relative inline-block;
+.content__title {
+  /* El alcance de `VariableProximity` se mide sobre este tamaño. */
+  @apply font-display text-display;
+  font-weight: var(--wght);
+}
+
+/* Al bajar, el título se afina (800 → 300), se encoge un poco y se
+   desvanece mientras sale el hero. Animación ligada al scroll: sin JS, y
+   donde no exista (Firefox) el título queda fijo en 800. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .content__title {
+      animation: title-scroll linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes title-scroll {
+  to {
+    --wght: 300;
+    scale: 0.92;
+    opacity: 0.2;
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Hover del título. Posiciones medidas sobre el mockup y expresadas
-   en `--title` (tamaño del título): escalan con él. Cada elemento se
-   coloca respecto a su palabra.
-   ───────────────────────────────────────────────────────────────── */
+   Presentación bajo el título: rol, datos y llamadas a la acción.
+   Fondos translúcidos para que se lea sobre la foto.
+   ───────────────────────────────────────────────────────────── */
+.intro {
+  @apply flex flex-col items-center gap-5 text-center;
+}
+.intro__role {
+  @apply font-display text-subtitle text-balance;
+  /* Mismo fondo translúcido que las etiquetas: se lee sobre la foto. */
+  @apply rounded-2xl px-5 py-1.5 sm:rounded-full;
+  @apply bg-background/60 backdrop-blur-sm;
+}
+.intro__facts {
+  @apply flex flex-wrap justify-center gap-2;
+}
+.intro__fact {
+  @apply inline-flex items-center gap-2;
+  @apply rounded-full px-4 py-1.5;
+  @apply bg-background/60 text-caption backdrop-blur-sm;
+}
+.intro__icon {
+  @apply size-4 stroke-[1.5];
+}
+.intro__dot {
+  @apply relative size-2 rounded-full bg-foreground;
+}
+/* Pulso constante del punto de «disponible»: un aura difuminada que crece
+   y mengua a su alrededor, y un halo que se expande y se desvanece. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__dot {
+    animation: aura 1.6s ease-in-out infinite alternate;
+  }
+  .intro__dot::after {
+    @apply absolute inset-0 rounded-full bg-foreground;
+    content: "";
+    animation: pulse 1.6s ease-out infinite;
+  }
+}
+@keyframes aura {
+  from {
+    box-shadow: 0 0 0.125rem 0.0625rem
+      color-mix(in srgb, var(--foreground) 40%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0.75rem 0.3rem
+      color-mix(in srgb, var(--foreground) 55%, transparent);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    scale: 3.5;
+  }
+}
+.intro__actions {
+  @apply flex flex-wrap justify-center gap-3;
+}
+.intro__action {
+  @apply rounded-full px-6 py-3;
+  @apply border-2 border-foreground bg-background/40 font-medium backdrop-blur-sm;
+  @apply transition-[background-color,color,translate] duration-200 motion-reduce:transition-none;
+  @apply hover:-translate-y-0.5 hover:bg-foreground hover:text-background;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+}
+.intro__action--primary {
+  @apply bg-foreground text-background;
+  @apply hover:bg-transparent hover:text-foreground;
+}
 
-/* Solo en dispositivos con hover: en táctil no hay forma de verlo. */
-.reveal {
-  @apply pointer-events-none hidden;
-
-  @media (hover: hover) {
-    @apply contents;
+/* Entrada al cargar: rol, datos y botones aparecen escalonados. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__role,
+  .intro__facts,
+  .intro__actions {
+    animation: intro-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .intro__role {
+    animation-delay: 0.15s;
+  }
+  .intro__facts {
+    animation-delay: 0.3s;
+  }
+  .intro__actions {
+    animation-delay: 0.45s;
   }
 }
 
-.photo,
-.note {
-  @apply absolute;
-  opacity: 0;
-  translate: 0 0.5rem;
-  transition:
-    opacity 250ms ease,
-    translate 250ms ease;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
   }
-}
-
-/* Las notas llegan un poco después que la foto. */
-.note {
-  transition-delay: 120ms;
-}
-
-.content__word:hover :is(.photo, .note) {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.photo {
-  @apply z-10 overflow-hidden;
-  width: calc(var(--title) * 2.1);
-  height: calc(var(--title) * 1.715);
-
-  & img {
-    @apply object-cover;
-  }
-}
-
-/* Lo de «Cris» se ancla a su final (donde empieza «tina»): así no
-   depende del ancho de la palabra, que cambia con el peso de la fuente. */
-.photo--cris {
-  left: calc(100% - var(--title) * 2.361);
-  top: calc(var(--title) * -1.018);
-  @apply shadow-2xl;
-}
-
-.photo--tina {
-  left: calc(var(--title) * 0.282);
-  top: calc(var(--title) * 0.487);
-  @apply shadow-2xl;
-}
-
-.note {
-  @apply z-20 font-normal text-foreground;
-  font-size: calc(var(--title) * 0.09);
-  line-height: 1.4;
-}
-
-.note--profession {
-  /* En español el texto es más largo y partía «front-end» por el
-     guion; equilibrar las líneas lo evita. En inglés, corte del diseño. */
-  &:lang(es) {
-    @apply text-balance;
-  }
-  left: calc(100% - var(--title) * 1.617);
-  top: calc(var(--title) * 1.144);
-  width: calc(var(--title) * 1.36);
-}
-
-.note--greeting {
-  @apply whitespace-nowrap;
-  left: calc(var(--title) * 0.751);
-  top: calc(var(--title) * -0.206);
-}
-
-/* Alineada por la derecha: el texto cambia de largo con el idioma y el
-   tema, y debe acabar siempre donde empieza su flecha. */
-.note--place {
-  @apply whitespace-nowrap;
-  left: calc(var(--title) * 2.336);
-  top: calc(var(--title) * -0.935);
-  transform: translateX(-100%);
-}
-
-/* Las flechas se dibujan: el trazo (`pathLength="1"`) avanza de la nota
-   a la punta tras aparecer la foto. Al salir se recogen rápido y solo
-   entonces se ocultan, para no dejar el punto del extremo redondeado. */
-.arrow {
-  @apply absolute z-20 text-foreground;
-  opacity: 0;
-  transition: opacity 0s linear 150ms;
-
-  /* Hueco mayor que el trazo y desplazamiento algo mayor que 1: oculto,
-     el trazo cae dentro del hueco y no en su borde, donde los extremos
-     redondeados pintarían un punto suelto. */
-  & path {
-    stroke-dasharray: 1 2;
-    stroke-dashoffset: 1.01;
-    transition: stroke-dashoffset 150ms ease-in;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    & path {
-      transition: none;
-    }
-  }
-}
-
-.content__word:hover .arrow {
-  --draw-delay: 250ms;
-  opacity: 1;
-  transition-delay: var(--draw-delay);
-
-  /* Primero el cuerpo, y al acabar este, la punta. */
-  & path {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 600ms cubic-bezier(0.65, 0, 0.35, 1)
-      var(--draw-delay);
-  }
-
-  & path + path {
-    transition: stroke-dashoffset 200ms ease-out calc(var(--draw-delay) + 550ms);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition-delay: 0s;
-
-    & path,
-    & path + path {
-      transition: none;
-    }
-  }
-}
-
-/* La segunda flecha de «tina» se dibuja después de la primera. */
-.content__word:hover .arrow--place {
-  --draw-delay: 650ms;
-}
-
-.arrow--profession {
-  left: calc(100% - var(--title) * 2.047);
-  top: calc(var(--title) * 0.733);
-  width: calc(var(--title) * 0.538);
-}
-
-.arrow--greeting {
-  left: calc(var(--title) * 0.632);
-  top: calc(var(--title) * -0.09);
-  width: calc(var(--title) * 0.523);
-}
-
-.arrow--place {
-  left: calc(var(--title) * 2.365);
-  top: calc(var(--title) * -0.884);
-  width: calc(var(--title) * 0.397);
 }

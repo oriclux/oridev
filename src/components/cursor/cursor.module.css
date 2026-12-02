@@ -1,0 +1,29 @@
+@reference "#styles/tailwind.css";
+
+/* Ambos se posicionan con `translate` desde JS; el margen negativo los
+   centra sobre la punta del puntero. */
+.ring,
+.dot {
+  @apply pointer-events-none fixed top-0 left-0 z-50 rounded-full;
+  @apply opacity-0 transition-opacity duration-200;
+}
+
+.ring {
+  @apply -mt-4 -ml-4 size-8;
+  @apply border-2 border-foreground;
+  transition-property: opacity, scale;
+}
+
+.ring[data-active="true"] {
+  @apply scale-150;
+}
+
+.dot {
+  @apply -mt-1 -ml-1 size-2;
+  @apply bg-foreground;
+}
+
+.ring[data-visible="true"],
+.dot[data-visible="true"] {
+  @apply opacity-100;
+}

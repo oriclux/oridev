@@ -1,0 +1,14 @@
+@reference "#styles/tailwind.css";
+
+.about-me {
+  @apply container mx-auto;
+  @apply mt-10;
+}
+.about-me__text {
+  @apply mb-4 text-lead font-light text-pretty;
+  /* `max-width` y no `width`: con un ancho fijo se salía en móvil. */
+  max-width: 40ch;
+}
+.about-me__highlight {
+  @apply font-bold;
+}

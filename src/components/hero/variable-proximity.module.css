@@ -1,0 +1,14 @@
+@reference "#styles/tailwind.css";
+
+/* Grosor de cada letra: de la mitad del grosor del título (`--wght`, que
+   anima el scroll) a su grosor completo, según `--p` (0 lejos, 1 encima).
+   Sin JS o sin ratón, `--p` vale 0 y el nombre se queda en la mitad. */
+.variable-proximity__letter {
+  --p: 0;
+  font-weight: calc(var(--wght, 800) * (0.5 + 0.5 * var(--p)));
+  transition: font-weight 120ms linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

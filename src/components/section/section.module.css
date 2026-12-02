@@ -1,0 +1,16 @@
+@reference "#styles/tailwind.css";
+
+.section {
+  @apply container mx-auto;
+  /* Hueco del menú fijo al saltar con un enlace: en móvil tiene dos filas. */
+  @apply mt-16 scroll-mt-32 md:scroll-mt-24;
+}
+.section__header {
+  @apply mb-8 flex flex-col gap-4;
+}
+.section__title {
+  @apply font-display text-title font-bold;
+}
+.section__description {
+  @apply max-w-prose text-body-lg text-muted;
+}
