@@ -5,7 +5,7 @@ import Link from "next/link"
 
 import { Section } from "@/components/section/section"
 import { TimelineItem } from "@/components/timeline-item/timeline-item"
-import { type LinkType, PLACEHOLDER_IMAGE, projects } from "./projects.data"
+import { type LinkType, projects } from "./projects.data"
 import styles from "./projects.module.css"
 
 export function Projects() {
@@ -57,15 +57,17 @@ export function Projects() {
               <p className={styles.projects__description}>
                 {t(`items.${project.id}.description`)}
               </p>
-              <Image
-                className={styles.projects__image}
-                data-reveal
-                src={project.image ?? PLACEHOLDER_IMAGE}
-                alt=""
-                width={1280}
-                height={832}
-                sizes="(min-width: 768px) 70vw, 100vw"
-              />
+              {project.image && (
+                <Image
+                  className={styles.projects__image}
+                  data-reveal
+                  src={project.image}
+                  alt=""
+                  width={1280}
+                  height={832}
+                  sizes="(min-width: 768px) 70vw, 100vw"
+                />
+              )}
             </TimelineItem>
           )
         })}

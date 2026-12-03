@@ -1,9 +1,6 @@
 /** Datos que no se traducen. Los textos de cada proyecto están en
     `messages/*.json`, en `Projects.items.<id>`. Orden: más reciente primero. */
 
-/** Imagen provisional para los proyectos que aún no tienen la suya. */
-export const PLACEHOLDER_IMAGE = "/bg-dark.png"
-
 export type ProjectId =
   "stoa-ui" | "caes" | "nrg-consulting" | "seroil-gas-ahorro" | "triggers"
 
@@ -21,7 +18,8 @@ export type ProjectData = {
   personal: boolean
   /** En el orden en que se muestran. */
   links?: ProjectLink[]
-  /** Ruta en `public/`, p. ej. `/projects/caes.jpg`. */
+  /** Ruta en `public/`, p. ej. `/projects/caes.jpg`. Sin ella, el proyecto
+      se muestra sin imagen. */
   image?: string
 }
 
