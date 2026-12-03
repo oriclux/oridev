@@ -30,7 +30,6 @@ export const projects: ProjectData[] = [
     year: null,
     personal: true,
     links: [
-      { type: "web", href: "https://stoa-ui.com" },
       {
         type: "docs",
         href: "https://oriclux.github.io/stoa-ui/?path=/docs/welcome--docs",
